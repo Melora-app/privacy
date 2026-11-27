@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melora — Privacy Policy</title>
+<meta name="description" content="Melora Privacy Policy. Melora does not collect, sell or share your personal data.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#f7f4fb; --fg:#1d1a24; --muted:#696377; --card:rgba(255,255,255,.72); --line:rgba(120,100,160,.18);
+    --accent:#8a5ad8; --a1:#eba1f0; --a2:#a8b5fc; --a3:#c9a7f5; --a4:#f5b8e0; --blur:18px; --scroll:0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#100d16; --fg:#efebf5; --muted:#a59eb3; --card:rgba(30,26,40,.68); --line:rgba(190,170,255,.14); --accent:#b597ff; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       -webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+  a{color:var(--accent)}
+
+  /* ---------- Floating shapes ---------- */
+  .shapes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .shape{position:absolute;opacity:.42;filter:blur(24px);will-change:transform}
+  .s5,.s6{filter:blur(1px)}
+  .shape i{display:block;width:100%;height:100%;animation:float var(--d,22s) ease-in-out infinite alternate}
+  .s1{width:340px;height:340px;top:-90px;left:-80px;transform:translateY(calc(var(--scroll)*-0.25px))}
+  .s1 i{border-radius:42% 58% 63% 37%/45% 40% 60% 55%;background:linear-gradient(135deg,var(--a1),var(--a2));--d:24s}
+  .s2{width:240px;height:240px;top:18%;right:-70px;transform:translateY(calc(var(--scroll)*-0.45px)) rotate(calc(var(--scroll)*0.05deg))}
+  .s2 i{border-radius:32px;background:linear-gradient(160deg,var(--a3),var(--a2));--d:19s;animation-name:floatSpin}
+  .s3{width:180px;height:180px;top:55%;left:-50px;transform:translateY(calc(var(--scroll)*-0.35px))}
+  .s3 i{border-radius:50%;background:linear-gradient(200deg,var(--a4),var(--a1));--d:17s}
+  .s4{width:300px;height:300px;bottom:-110px;right:8%;transform:translateY(calc(var(--scroll)*-0.15px))}
+  .s4 i{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;background:linear-gradient(120deg,var(--a2),var(--a3));--d:26s;animation-name:morph}
+  .s5{width:90px;height:90px;top:38%;left:42%;transform:translateY(calc(var(--scroll)*-0.6px)) rotate(calc(var(--scroll)*0.12deg))}
+  .s5 i{background:linear-gradient(135deg,var(--a4),var(--a3));clip-path:polygon(50% 0,100% 100%,0 100%);--d:15s;animation-name:floatSpin;opacity:.7}
+  .s6{width:60px;height:60px;top:80%;left:70%;transform:translateY(calc(var(--scroll)*-0.5px))}
+  .s6 i{border-radius:50%;border:10px solid var(--a1);--d:13s;opacity:.7}
+  @keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.06)}100%{transform:translate(-25px,35px) scale(.96)}}
+  @keyframes floatSpin{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-35px,45px) rotate(160deg)}}
+  @keyframes morph{0%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;transform:translate(0,0)}
+                   100%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;transform:translate(-40px,-30px) rotate(40deg)}}
+  .veil{position:fixed;inset:0;z-index:0;pointer-events:none;backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px)}
+
+  /* ---------- Layout ---------- */
+  main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 20px 90px}
+  .top{position:sticky;top:10px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+       padding:8px 8px 8px 12px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;
+       backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 8px 24px rgba(40,20,80,.10)}
+  .top .switch{box-shadow:none;background:rgba(127,127,127,.10)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+  .logo{width:34px;height:34px;display:block;border-radius:9px;box-shadow:0 6px 18px rgba(190,150,250,.45);animation:pulse 4s ease-in-out infinite}
+  .logo svg{width:100%;height:100%;display:block}
+  @keyframes pulse{50%{transform:scale(1.07) rotate(6deg)}}
+
+  /* Language switch */
+  .switch{position:relative;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;
+          backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));box-shadow:0 4px 16px rgba(0,0,0,.08)}
+  .switch button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font:600 15px/1 inherit;font-family:inherit;
+                 padding:9px 16px;border-radius:999px;cursor:pointer;transition:color .3s}
+  .switch button[aria-pressed="true"]{color:#fff}
+  .switch .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;
+                background:linear-gradient(135deg,#8f78e6,#c46fd8);transition:transform .45s cubic-bezier(.6,-0.25,.3,1.3)}
+  html[lang="es"] .switch .pill{transform:translateX(100%)}
+
+  .hero h1{font-size:clamp(32px,7vw,48px);line-height:1.08;margin:18px 0 8px;letter-spacing:-1.2px;
+           background:linear-gradient(100deg,var(--fg) 30%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .date{color:var(--muted);margin:0 0 26px;font-size:15px}
+
+  .summary,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin:0 0 16px;
+                 backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));box-shadow:0 10px 30px rgba(40,20,80,.06)}
+  .summary{border-left:5px solid var(--accent);font-size:18px}
+  .summary p{margin:0}
+  .card h2{font-size:20px;margin:0 0 6px;letter-spacing:-.2px}
+  .card p:last-child,.card ul:last-child{margin-bottom:0}
+  ul{padding-left:22px} li{margin:6px 0}
+
+  /* Language panels */
+  .js .lang-panel{display:none}
+  .js .lang-panel.active{display:block;animation:fadeIn .5s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .no-js-note{display:none}
+
+  /* Scroll reveal */
+  .js .reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:40px}
+
+  /* Accessibility: no motion if the user asks for it */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .shape{transform:none!important}
+    .js .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="shapes" aria-hidden="true">
+  <div class="shape s1"><i></i></div><div class="shape s2"><i></i></div><div class="shape s3"><i></i></div>
+  <div class="shape s4"><i></i></div><div class="shape s5"><i></i></div><div class="shape s6"><i></i></div>
+</div>
+
+<main>
+  <div class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EBA1F0"/><stop offset="1" stop-color="#A8B5FC"/></linearGradient></defs><rect width="288" height="288" rx="66" fill="url(#g)"/><g fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><circle cx="93" cy="196" r="34"/><path d="M127 196 L152 50 L218 100"/></g></svg></span>Melora</div>
+    <div class="switch" role="group" aria-label="Language / Idioma">
+      <span class="pill" aria-hidden="true"></span>
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="es" aria-pressed="false">Español</button>
+    </div>
+  </div>
+
+  <section class="lang-panel active" id="en" lang="en">
+    <div class="hero"><h1>Privacy Policy</h1><p class="date">Last updated: November 27, 2026</p></div>
+<div class="summary reveal"><p><strong>In short:</strong> Melora does not collect, sell or share your personal data. We have no accounts, no analytics, no ads and no tracking. Everything you set up stays on your device.</p></div>
+<div class="card reveal"><h2>1. Who we are</h2>
+<p>Melora is a music player for iPhone, iPad and Android. It connects to music servers you own or have access to (Subsonic, Navidrome and compatible servers) and can also play music saved on your device. This policy applies to Melora on the App Store and on Google Play. In this policy, "we" means the developer of Melora.</p></div>
+<div class="card reveal"><h2>2. Data we collect</h2>
+<p>We do not collect any personal data. Melora has no servers of its own and does not require an account with us. It includes no analytics, advertising, crash-reporting or tracking tools, and we do not sell or share data with anyone.</p></div>
+<div class="card reveal"><h2>3. Data stored only on your device</h2>
+<p>To work, Melora saves the following on your phone or tablet. We never receive it:</p>
+<ul>
+  <li>Your music server address, username and password. On iPhone and iPad they are kept in the iOS Keychain; on Android, in the app's private storage, which other apps cannot read.</li>
+  <li>Your settings, playlists, favorites, play history and the results of the sonic analysis of your songs.</li>
+  <li>Songs you choose to download for offline listening.</li>
+  <li>AI keys you choose to add (Google Gemini, or Anthropic Claude on Android), and your Spotify sign-in if you connect it on Android.</li>
+</ul></div>
+<div class="card reveal"><h2>4. How to delete your data</h2>
+<p>Because all data lives on your device, you are always in control. You can sign out of a server or remove a profile in the app at any time. Uninstalling Melora, or clearing its data in your device settings, permanently deletes everything it stored. There is no data on our side to delete.</p></div>
+<div class="card reveal"><h2>5. Services Melora connects to</h2>
+<p>These connections happen only to provide the features you use:</p>
+<ul>
+  <li><strong>Your music server.</strong> Melora connects to the server you enter to browse and stream your music. That server is run by you or by whoever gave you access, not by us, and has its own privacy practices.</li>
+  <li><strong>LRCLIB (lyrics).</strong> To show synced lyrics, Melora may send the song title, artist, album name and duration to <a href="https://lrclib.net">lrclib.net</a>, a free public lyrics service. No personal information is sent.</li>
+  <li><strong>Google Gemini (optional).</strong> Only if you add your own Gemini key and agree in the app, the AI DJ sends your requests and the names of songs and artists to Google to create its comments and voice. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
+  <li><strong>Anthropic Claude (optional, Android).</strong> Only if you add your own Claude key, the AI DJ and smart playlists send your requests and the names of songs and artists to Anthropic. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's Privacy Policy</a>.</li>
+  <li><strong>Spotify (optional, Android).</strong> Only if you choose to connect your Spotify account, Melora signs in through Spotify and uses Spotify's service to show and play your Spotify music. See <a href="https://www.spotify.com/legal/privacy-policy/">Spotify's Privacy Policy</a>.</li>
+  <li><strong>Casting (Android).</strong> If you play to a Chromecast or other cast device, the music and song details are sent to that device through Google Cast.</li>
+  <li><strong>App Store and Google Play.</strong> Purchases and subscriptions are handled by Apple or Google. We never see your payment information. See <a href="https://www.apple.com/legal/privacy/">Apple's</a> and <a href="https://policies.google.com/privacy">Google's</a> privacy policies.</li>
+</ul>
+<p>If you do not add an AI key or connect Spotify, nothing is sent to those services. Connections to these services use encrypted HTTPS.</p></div>
+<div class="card reveal"><h2>6. Permissions</h2>
+<ul>
+  <li><strong>Music and audio on your device:</strong> to play songs saved on your phone or tablet. They are only read on the device.</li>
+  <li><strong>Local network:</strong> to connect to a music server on your home network.</li>
+  <li><strong>Notifications (Android):</strong> to show playback controls.</li>
+  <li><strong>Alarms and battery (Android):</strong> for the sleep timer and alarms, and so music keeps playing with the screen off.</li>
+</ul>
+<p>You can turn off any permission in your device settings.</p></div>
+<div class="card reveal"><h2>7. Children</h2>
+<p>Melora is not directed at children, and it does not knowingly collect any data from anyone, including children under 13.</p></div>
+<div class="card reveal"><h2>8. Changes to this policy</h2>
+<p>If this policy changes, we will update this page and the date at the top.</p></div>
+<div class="card reveal"><h2>9. Contact</h2>
+<p>Questions about privacy: <a href="mailto:darvksone@gmail.com">darvksone@gmail.com</a></p></div>
+
+
+  </section>
+
+  <section class="lang-panel" id="es" lang="es">
+    <div class="hero"><h1>Política de privacidad</h1><p class="date">Última actualización: 27 de noviembre de 2026</p></div>
+<div class="summary reveal"><p><strong>En resumen:</strong> Melora no recoge, vende ni comparte tus datos personales. No hay cuentas, ni estadísticas, ni anuncios, ni rastreo. Todo lo que configuras se queda en tu dispositivo.</p></div>
+<div class="card reveal"><h2>1. Quiénes somos</h2>
+<p>Melora es un reproductor de música para iPhone, iPad y Android. Se conecta a servidores de música que tú tienes o a los que tienes acceso (Subsonic, Navidrome y compatibles), y también reproduce la música guardada en tu dispositivo. Esta política aplica a Melora en la App Store y en Google Play. En esta política, "nosotros" es el desarrollador de Melora.</p></div>
+<div class="card reveal"><h2>2. Datos que recogemos</h2>
+<p>No recogemos ningún dato personal. Melora no tiene servidores propios y no necesita una cuenta con nosotros. No incluye herramientas de estadísticas, publicidad, informes de errores ni rastreo, y no vendemos ni compartimos datos con nadie.</p></div>
+<div class="card reveal"><h2>3. Datos guardados solo en tu dispositivo</h2>
+<p>Para funcionar, Melora guarda lo siguiente en tu teléfono o tableta. Nosotros nunca lo recibimos:</p>
+<ul>
+  <li>La dirección de tu servidor de música, tu usuario y tu contraseña. En iPhone y iPad se guardan en el Llavero de iOS; en Android, en el almacenamiento privado de la app, que otras apps no pueden leer.</li>
+  <li>Tus ajustes, listas, favoritos, historial de reproducción y el análisis sonoro de tus canciones.</li>
+  <li>Las canciones que descargues para escuchar sin conexión.</li>
+  <li>Las claves de IA que decidas poner (Google Gemini, o Anthropic Claude en Android) y tu sesión de Spotify si la conectas en Android.</li>
+</ul></div>
+<div class="card reveal"><h2>4. Cómo borrar tus datos</h2>
+<p>Como todos los datos están en tu dispositivo, siempre tienes el control. Puedes cerrar sesión en un servidor o borrar un perfil en la app cuando quieras. Si desinstalas Melora o borras sus datos en los ajustes del dispositivo, se elimina para siempre todo lo que guardó. Nosotros no tenemos datos tuyos que borrar.</p></div>
+<div class="card reveal"><h2>5. Servicios a los que se conecta Melora</h2>
+<p>Estas conexiones solo ocurren para dar las funciones que usas:</p>
+<ul>
+  <li><strong>Tu servidor de música.</strong> Melora se conecta al servidor que escribas para mostrar y reproducir tu música. Ese servidor lo manejas tú o quien te dio acceso, no nosotros, y tiene sus propias reglas de privacidad.</li>
+  <li><strong>LRCLIB (letras).</strong> Para mostrar letras sincronizadas, Melora puede enviar el título, el artista, el álbum y la duración de la canción a <a href="https://lrclib.net">lrclib.net</a>, un servicio público y gratuito de letras. No se envía ningún dato personal.</li>
+  <li><strong>Google Gemini (opcional).</strong> Solo si pones tu propia clave de Gemini y aceptas en la app, el DJ con IA envía a Google tus peticiones y los nombres de canciones y artistas para crear sus comentarios y su voz. Consulta la <a href="https://policies.google.com/privacy?hl=es">Política de privacidad de Google</a>.</li>
+  <li><strong>Anthropic Claude (opcional, Android).</strong> Solo si pones tu propia clave de Claude, el DJ con IA y las listas inteligentes envían a Anthropic tus peticiones y los nombres de canciones y artistas. Consulta la <a href="https://www.anthropic.com/legal/privacy">Política de privacidad de Anthropic</a>.</li>
+  <li><strong>Spotify (opcional, Android).</strong> Solo si decides conectar tu cuenta de Spotify, Melora inicia sesión a través de Spotify y usa su servicio para mostrar y reproducir tu música de Spotify. Consulta la <a href="https://www.spotify.com/es/legal/privacy-policy/">Política de privacidad de Spotify</a>.</li>
+  <li><strong>Transmisión (Android).</strong> Si reproduces en un Chromecast u otro dispositivo de transmisión, la música y los datos de la canción se envían a ese dispositivo por Google Cast.</li>
+  <li><strong>App Store y Google Play.</strong> Las compras y suscripciones las manejan Apple o Google. Nunca vemos tus datos de pago. Consulta las políticas de privacidad de <a href="https://www.apple.com/es/legal/privacy/">Apple</a> y de <a href="https://policies.google.com/privacy?hl=es">Google</a>.</li>
+</ul>
+<p>Si no pones una clave de IA ni conectas Spotify, no se envía nada a esos servicios. Las conexiones a estos servicios van cifradas con HTTPS.</p></div>
+<div class="card reveal"><h2>6. Permisos</h2>
+<ul>
+  <li><strong>Música y audio del dispositivo:</strong> para reproducir las canciones guardadas en tu teléfono o tableta. Solo se leen en el dispositivo.</li>
+  <li><strong>Red local:</strong> para conectarse a un servidor de música en la red de tu casa.</li>
+  <li><strong>Notificaciones (Android):</strong> para mostrar los controles de reproducción.</li>
+  <li><strong>Alarmas y batería (Android):</strong> para el temporizador y las alarmas, y para que la música siga sonando con la pantalla apagada.</li>
+</ul>
+<p>Puedes quitar cualquier permiso en los ajustes de tu dispositivo.</p></div>
+<div class="card reveal"><h2>7. Menores</h2>
+<p>Melora no está dirigida a menores y no recoge datos de nadie a sabiendas, incluidos los menores de 13 años.</p></div>
+<div class="card reveal"><h2>8. Cambios en esta política</h2>
+<p>Si esta política cambia, actualizaremos esta página y la fecha de arriba.</p></div>
+<div class="card reveal"><h2>9. Contacto</h2>
+<p>Preguntas sobre privacidad: <a href="mailto:darvksone@gmail.com">darvksone@gmail.com</a></p></div>
+
+
+  </section>
+
+  <footer>© 2026 Melora</footer>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, panels=document.querySelectorAll('.lang-panel'), btns=document.querySelectorAll('.switch button');
+  var titles={en:'Melora — Privacy Policy',es:'Melora — Política de privacidad'};
+  function setLang(l,push){
+    if(!titles[l]) l='en';
+    root.lang=l; document.title=titles[l];
+    panels.forEach(function(p){p.classList.toggle('active',p.id===l)});
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
+    try{localStorage.setItem('melora-lang',l)}catch(e){}
+    if(push) history.replaceState(null,'','#'+l);
+    observe(); window.scrollTo(0,0);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true)})});
+
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'}) : null;
+  function observe(){
+    document.querySelectorAll('.lang-panel.active .reveal').forEach(function(el,i){
+      if(!io){el.classList.add('in');return}
+      el.classList.remove('in'); el.style.transitionDelay=Math.min(i,4)*70+'ms'; io.observe(el);
+    });
+  }
+
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){root.style.setProperty('--scroll',window.scrollY);ticking=false});
+  },{passive:true});
+
+  var hash=location.hash.replace('#',''), saved=null;
+  try{saved=localStorage.getItem('melora-lang')}catch(e){}
+  var nav=(navigator.language||'en').slice(0,2);
+  setLang(titles[hash]?hash:(saved||(nav==='es'?'es':'en')),false);
+})();
+</script>
+</body>
+</html>
